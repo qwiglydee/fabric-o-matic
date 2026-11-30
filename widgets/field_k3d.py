@@ -4,6 +4,8 @@ from numpy.typing import NDArray
 
 import k3d
 from k3d.helpers import map_colors
+from k3d.objects import Drawable
+
 from ipywidgets import widgets as wg
 import traitlets as tr
 
@@ -47,10 +49,10 @@ class K3DView(wg.VBox):
     """Coords of clicked point"""
 
     sampled = tr.Tuple(allow_none=True, default_value=None)
-    """Index of closest point in data grid"""
+    """Index of closest point in lattice/values """
 
     snapped = tr.Tuple(allow_none=True, default_value=None)
-    """Coords of the data point"""
+    """Coords of the data point in lattice"""
 
     fields: dict[str, tuple[NDArray, NDArray]]
     plot: k3d.Plot
@@ -156,7 +158,7 @@ class K3DView(wg.VBox):
             status += " ⇒ " + " ".join(f"{c:+.04f}" for c in self.snapped)
         self.statusbar.value = status
 
-    def add(self, name: str, obj: k3d.objects.Drawable, lattice: NDArray = None, values: NDArray = None):
+    def add(self, name: str, obj: Drawable, lattice: NDArray = None, values: NDArray = None) -> Drawable:
         """Add a drawable with sampling support
         space: grid (any shape) of coords or params
         values: grid (same shape) of values either scalar or vector
@@ -177,8 +179,9 @@ class K3DView(wg.VBox):
         self.layers.options = {obj.name: obj for obj in self.idmap.values()}
 
         self.layers.value = (obj,)
+        return obj
 
-    def get(self, name: str) -> k3d.objects.Drawable | None:
+    def get(self, name: str) -> Drawable | None:
         return self.layers.options[name]
 
     def rem(self, name: str):
@@ -187,13 +190,13 @@ class K3DView(wg.VBox):
         self.plot.object_ids = self.auxstuff + list(self.idmap.keys())
         self.layers.options = {obj.name: obj for obj in self.idmap.values()}
 
-    def texture(self, name, lattice: NDArray = None, values: NDArray = None, **kwargs):
+    def texture(self, name, lattice: NDArray = None, values: NDArray = None, **kwargs) -> Drawable:
         """Texture, aligned to gridspace by pixel centers"""
         if values is None:
             values = kwargs.get("attribute", None)
-        self.add(name, k3d.texture(bounds=self.bounds[:-2], click_callback=self.on_click, **kwargs), lattice, values)
+        return self.add(name, k3d.texture(bounds=self.bounds[:-2], click_callback=self.on_click, **kwargs), lattice, values)
 
-    def surface(self, name, lattice: NDArray = None, values: NDArray = None, **kwargs):
+    def surface(self, name, lattice: NDArray = None, values: NDArray = None, **kwargs) -> Drawable:
         """Texture, aligned to gridspace by surface vertices"""
         if values is None:
             values = kwargs.get("attribute", None)
@@ -205,16 +208,17 @@ class K3DView(wg.VBox):
         ymin, ymax = np.min(yy), np.max(yy)
         bounds = (xmin, xmax, ymin, ymax)
 
-        self.add(name, k3d.surface(bounds=bounds, click_callback=self.on_click, **kwargs), lattice, values)
+        return self.add(name, k3d.surface(bounds=bounds, click_callback=self.on_click, **kwargs), lattice, values)
 
-    def points(self, name, lattice: NDArray = None, values: NDArray = None, **kwargs):
+    def points(self, name, lattice: NDArray = None, values: NDArray = None, **kwargs) -> Drawable:
         if lattice is None:
             lattice = kwargs["positions"]
         if values is None:
             values = kwargs.get("attribute", None)
-        self.add(name, k3d.points(click_callback=self.on_click, **kwargs), lattice, values)
 
-    def vectors(self, name, lattice: NDArray = None, values: NDArray = None, **kwargs):
+        return self.add(name, k3d.points(click_callback=self.on_click, **kwargs), lattice, values)
+
+    def vectors(self, name, lattice: NDArray = None, values: NDArray = None, **kwargs) -> Drawable:
         if lattice is None:
             lattice = kwargs["origins"]
 
@@ -230,21 +234,23 @@ class K3DView(wg.VBox):
         if values is None and attributes is not None:
             values = attributes
 
-        self.add(name, k3d.vectors(**kwargs), lattice, values)
+        return self.add(name, k3d.vectors(**kwargs), lattice, values)
 
-    def line(self, name, lattice: NDArray = None, values: NDArray = None, **kwargs):
+    def line(self, name, lattice: NDArray = None, values: NDArray = None, **kwargs) -> Drawable:
         if lattice is None:
             lattice = kwargs["vertices"]
         if values is None:
             values = kwargs.get("attribute", None)
 
         kwargs["width"] = kwargs.pop("line_width")
-        self.add(name, k3d.line(**kwargs), lattice, values)
 
-    def mesh(self, name, lattice: NDArray = None, values: NDArray = None, **kwargs):
+        return self.add(name, k3d.line(**kwargs), lattice, values)
+
+    def mesh(self, name, lattice: NDArray = None, values: NDArray = None, **kwargs) -> Drawable:
         if values is None:
             values = kwargs.get("attribute", None)
-        self.add(name, k3d.mesh(click_callback=self.on_click, **kwargs), lattice, values)
+
+        return self.add(name, k3d.mesh(click_callback=self.on_click, **kwargs), lattice, values)
 
     def on_select(self, data):
         selected = self.layers.value
