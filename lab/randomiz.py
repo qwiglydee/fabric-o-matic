@@ -31,20 +31,20 @@ def random_points3d(num: int, beg=FIX00, end=FIX11):
     return coords
 
 
-def random_spline(subdiv: int = 3, wobble: tuple[float, float, float] = (0.25, 0.25, 0.25), r: float = 1.0):
-    """create points for a random wobbling curve
-    edge points are on circle around (0,0) with radius `r`,
-    wobbling is of range `wobble` from straight path
+def random_spline(subdiv: int = 2, wbr: tuple[float, float] = (0.5, 0.25)):
+    """Generate points for random non-twisting spline
+    edge points are on circle around (0,0) with radius 1,
+    wobbling is of range `wbl` from straight path
 
-    => (subdiv×3)
+    => (subdiv+1 × 3)
     """
     ang = np.random.uniform(0, math.pi)
-    x0 = math.cos(ang) * r
-    y0 = math.sin(ang) * r
+    dx = math.cos(ang)
+    dy = math.sin(ang)
+    wbl = np.array((dy * wbr[0], -dx * wbr[0], 0))  # perpendicular to line
+    wup = np.array((0, 0, wbr[1]))
 
-    xx = np.linspace(x0, -x0, subdiv)
-    yy = np.linspace(y0, -y0, subdiv)
-    zz = np.zeros(subdiv)
-    coords = np.stack((xx, yy, zz)).T
-    coords[1:-1] += np.random.randn(subdiv - 2, 3) * wobble
+    n = subdiv + 1
+    coords = np.column_stack((np.linspace(-dx, dx, n), np.linspace(-dy, dy, n), np.zeros(n)))
+    coords[1:-1] += np.random.randn(n - 2, 1) * wbl + np.random.randn(n - 2, 1) * wup
     return coords
