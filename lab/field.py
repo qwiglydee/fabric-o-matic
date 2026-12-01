@@ -66,3 +66,8 @@ def field_bounds(field: Field, fldmsk: NDArray = None):
 
 def full_field(fld: Field, val: ArrayLike):
     return np.full((*fld.shape, *np.shape(val)), val)
+
+
+def thickness_mask(fld: Field, r: float) -> NDArray[np.bool]:
+    """Select only points close enough to the yarn axis"""
+    return (np.isfinite(fld.trc) & (fld.dsq < r * r))[..., -1]
