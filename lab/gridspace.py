@@ -1,3 +1,4 @@
+from typing import NamedTuple
 import numpy as np
 from numpy.typing import NDArray
 
@@ -47,3 +48,43 @@ def lattice_snap(lattice: NDArray, pick: NDArray):
 
 def squeeze(gspace: NDArray):
     return gspace.reshape(-1, gspace.shape[-1])
+
+
+class Bounds(NamedTuple):
+    xmin: float
+    xmax: float
+    ymin: float
+    ymax: float
+    zmin: float
+    zmax: float
+
+    @property
+    def ranges(self):
+        return self.xmax - self.xmin, self.ymax - self.ymin, self.zmax - self.zmin
+
+    @property
+    def xmid(self):
+        return 0.5 * (self.xmax + self.xmin)
+
+    @property
+    def ymid(self):
+        return 0.5 * (self.ymax + self.ymin)
+
+    @property
+    def plotgrid(self):
+        """For plot grid"""
+        return (self.xmin, self.ymin, self.zmin, self.xmax, self.ymax, self.zmax)
+
+    def padded(self, xres, yres):
+        """With padding for pixel/cell sizes in UV"""
+        xrng, yrng, _zrng = self.ranges
+        xmrg = 0.5 * xrng / xres
+        ymrg = 0.5 * yrng / yres
+        return Bounds(self.xmin + xmrg, self.xmax - xmrg, self.ymin + ymrg, self.ymax - ymrg, self.zmin, self.zmax)
+
+    def marged(self, xres, yres):
+        """With margin to compensate the padding"""
+        xrng, yrng, _zrng = self.ranges
+        xmrg = 0.5 * xrng / (xres - 1)
+        ymrg = 0.5 * yrng / (yres - 1)
+        return Bounds(self.xmin - xmrg, self.xmax + xmrg, self.ymin - ymrg, self.ymax + ymrg, self.zmin, self.zmax)

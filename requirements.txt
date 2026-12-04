@@ -4,3 +4,4 @@ ipywidgets~=8.1.0
 anywidget~=0.11.0
 plotly~=7.1.0
 k3d~=3.2.0
+Pillow~=13.0.0
