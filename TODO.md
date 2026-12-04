@@ -5,16 +5,11 @@
 - setup Jupyter Lab
     - pyproject.toml
     - script to setup kernel or something
-- clean up widgets
-    - break down the mega widget K3DPlot
-    - use custom_data for values
-    - use AppLayout in demos
-    - switch to `ij` indexing everywhere
-- refactor data:
-    - reduce field values to `pnt`, `trc`, `sdf`, `flw` (keep it `flw` to reuse in 2D and 3D)
-    - add rest as props (`dsq`, `tng`)
-- optimize calculations (need to generate demo presentation)
+- refactor field data:
+    - `trc`(1d), `sdf`(1d), `pnt`(3d), `vec`(2d), `flw`(3d)
+- optimize calculations
     - fix handling degraded linear cases of v_a = 0
+    - explore possibility to fallback to linear case with small v_a
     - use optimized multi-equation solver `fqs.multi_cubic`
 
 ## Yarn
