@@ -6,7 +6,6 @@ from ipywidgets import widgets as wg
 import k3d
 
 from widgets.k3dplot import MyPlot
-from lab.gridspace import Bounds
 
 
 def pprintnpval(val):
@@ -175,9 +174,11 @@ class PlotPick(wg.Box):
 
     def grid_surface(self, surface: k3d.objects.Surface, event: dict):
         yres, xres = surface.attribute.shape[:2]
-        bounds = Bounds(*surface.get_bounding_box()).marged(xres, yres)
-        xrng, yrng, _ = bounds.ranges
+        xmin, xmax, ymin, ymax, zmin, zmax = surface.get_bounding_box()
+        xrng = xmax - xmin
+        yrng = ymax - ymin
         x, y, _ = event["position"]
-        u = (x - bounds.xmin) / xrng
-        v = (y - bounds.ymin) / yrng
+        u = (x - xmin) / xrng
+        v = (y - ymin) / yrng
         return (int(v * yres), int(u * xres))
+
