@@ -2,15 +2,26 @@
 
 ## Refactoring
 
-- setup Jupyter Lab
-    - pyproject.toml
-    - script to setup kernel or something
+- refactor splines calc
+    - recover recent splines.ipynb
+    - drop 'params' in favor of matrices
+    - vectorize
+    - multisegmentize
+    - cleanup gridspace to square
+- refactor widgets
+    - add parameters for curve generation: wobbling lat, vert, dif
+    - field sampler widget (without callbacks)
+    - k3d_wrap_cmap
+    - multiseg curves
 - refactor field data:
     - `trc`(1d), `sdf`(1d), `pnt`(3d), `vec`(2d), `flw`(3d)
 - optimize calculations
     - fix handling degraded linear cases of v_a = 0
     - explore possibility to fallback to linear case with small v_a
     - use optimized multi-equation solver `fqs.multi_cubic`
+- setup Jupyter Lab
+    - pyproject.toml
+    - script to setup kernel or something
 
 ## Yarn
 
