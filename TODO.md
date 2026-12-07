@@ -2,17 +2,16 @@
 
 ## Refactoring
 
-- refactor splines calc
-    - recover recent splines.ipynb
-    - drop 'params' in favor of matrices
-    - vectorize
-    - multisegmentize
-    - cleanup gridspace to square
 - refactor widgets
-    - add parameters for curve generation: wobbling lat, vert, dif
     - field sampler widget (without callbacks)
-    - k3d_wrap_cmap
-    - multiseg curves
+    - data picked:
+        - show coords
+        - show custom_data
+        - show 'grid' from custom data
+- upgrade notebooks:
+    - projecting
+    - bumping
+    - texturing
 - refactor field data:
     - `trc`(1d), `sdf`(1d), `pnt`(3d), `vec`(2d), `flw`(3d)
 - optimize calculations
