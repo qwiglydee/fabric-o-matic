@@ -2,10 +2,8 @@
 
 ## Refactoring
 
-- refactor widgets
+- widgets
     - field sampler widget (without callbacks)
-    - data picker:
-        - show 'grid' from custom data
 - upgrade notebooks:
     - projecting
     - bumping
