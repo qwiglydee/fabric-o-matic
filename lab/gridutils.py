@@ -1,4 +1,5 @@
 import numpy as np
+from numpy.typing import NDArray
 
 
 def gridspace(res: int, low:float=0.0, high: float=1.0):

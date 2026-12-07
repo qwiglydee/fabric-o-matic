@@ -4,9 +4,7 @@
 
 - refactor widgets
     - field sampler widget (without callbacks)
-    - data picked:
-        - show coords
-        - show custom_data
+    - data picker:
         - show 'grid' from custom data
 - upgrade notebooks:
     - projecting
