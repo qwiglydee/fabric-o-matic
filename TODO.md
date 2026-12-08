@@ -3,20 +3,29 @@
 ## Refactoring
 
 - widgets
+    - add colorbar selection into PlotLayers (in additional list)
     - field sampler widget (without callbacks)
-- upgrade notebooks:
-    - projecting
-    - bumping
-    - texturing
-- refactor field data:
-    - `trc`(1d), `sdf`(1d), `pnt`(3d), `vec`(2d), `flw`(3d)
-- optimize calculations
-    - fix handling degraded linear cases of v_a = 0
-    - explore possibility to fallback to linear case with small v_a
-    - use optimized multi-equation solver `fqs.multi_cubic`
+- projecting:
+    - refactor field data: `trc`(1d), `sdf`(1d), `pnt`(3d), `vec`(2d), `flw`(3d)
+    - vectorize calculations
+    - handle extreme cases with v_a =0 and v_t = 0
+    - handle almost extreme with v_a ~= 0
+    - generate many huge samples
+- bumping
+    - upgrade to new widgets
+    - upgrade to new field
+- texturing
+    - upgrade to new widgets
+    - upgrade to new field
+- demo
+    - generate sample yarn textures
+    - combine yarns into data textures
+    - render textures in Blender
 - setup Jupyter Lab
     - pyproject.toml
-    - script to setup kernel or something
+    - install language server or something
+    - and reformatter
+    - script to run or setup kernel with PYTHONPATH
 
 ## Yarn
 
