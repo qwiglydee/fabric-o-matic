@@ -3,7 +3,7 @@ import numpy as np
 
 def wrap_tspace(tspace, m: int):
     """Repeat local tspace from [0, 1] to [0, n]
-    Return: 
+    Return:
         tcycled just repeated tspace
         tglobal adjusted with j augend
         jj integers of indicating cycle
@@ -27,3 +27,10 @@ def wrap_cmap(cmap, m: int):
     wrapped[:, 0] += np.repeat(np.arange(m), clen - 1)
 
     return wrapped, (0, m)
+
+
+def denanify(arr):
+    """Workaround for NaN/Inf in custom_data of k3d drawables"""
+    res = arr.copy()
+    res[~np.isfinite(arr)] = 987654.321
+    return res
