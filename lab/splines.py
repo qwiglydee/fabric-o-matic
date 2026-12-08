@@ -38,20 +38,25 @@ def beziel_dt(M: NDArray):
     return np.stack((M[...,1,:], 2*M[...,2,:], np.zeros((M.shape[0], 3))), axis=-2)
 
 
-def spline2(M: NDArray, t: float | NDArray):
-    """Generic spline degree 2 t-sampler
-    (some×3×dim) (some×1) -> (some×dim) 
+def beziel2(tspace: float | NDArray, matrices: NDArray):
+    """Beziel sampler with outer broadcasting.   
+    The tspace applied to all matrices in array
+    
+    (t×) m×3×dim) -> (m×t×dim) 
     """
-    return powers2(t) @ M
+    return powers2(tspace - 0.5) @ matrices
 
 
-def beziel2(M: NDArray, t: float | NDArray):
-    """Generic beziel degree 2 t-sampler with t fix
-    (some×3×dim) (some×1) -> (some×dim) 
+def beziel2batch(matrices: NDArray, tarray: NDArray):
+    """Beziel sampler with batch boadcasting.
+    The values from tarray applied to matrices pair-wise.
+    
+    (whatever×3×dim) (whatever×1) -> (whatever×dim)
     """
-    return powers2(t - 0.5) @ M   
-
-
+    ttt = powers2(tarray - 0.5)
+    return (ttt[...,None,:] @ matrices).squeeze(-2)
+    
+    
 def beziefy_spline(controls: NDArray) -> tuple[NDArray, NDArray, NDArray]:
     """Split array of points into arays of bezier segment controls 
     Return: arrays of c1, c2, c3 for all segments
