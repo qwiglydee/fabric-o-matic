@@ -36,9 +36,11 @@ def wobble_points(points: NDArray, wobblat: float, wobblup: float, wobdiff: floa
 
     m = points.shape[0] - 2
 
+    rnd = lambda *dims: ndrand(*dims) * 2 - 1
+    
     return points + np.concat((
         [np.zeros(3)],
-        lat * ndrand(m, 1) + vup * ndrand(m, 1) + vbr * ndrand(m, 3),
+        lat * rnd(m, 1) + vup * rnd(m, 1) + vbr * rnd(m, 3),
         [np.zeros(3)],
     ))
 
