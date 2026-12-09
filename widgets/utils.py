@@ -34,3 +34,9 @@ def denanify(arr):
     res = arr.copy()
     res[~np.isfinite(arr)] = 987654.321
     return res
+
+
+def encode_color(rgb):
+    b = (np.where(rgb, np.isnan(rgb), 0) * 255).astype(np.uint32)
+    return (b[...,0]<<16 | b[...,1] <<8 | b[...,2]).astype(np.uint32)
+    
