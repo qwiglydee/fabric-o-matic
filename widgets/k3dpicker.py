@@ -109,7 +109,7 @@ class DataPicker(wg.Box):
         elif isinstance(obj, k3d.objects.Surface):
             idx = self._snap_surface(obj, event)
         else:
-            idx = None
+            idx = ()
         
         self.clicked = pos
         self.picked = obj
