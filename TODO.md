@@ -3,29 +3,31 @@
 ## Refactoring
 
 - widgets
-    - add colorbar selection into PlotLayers (in additional list)
-    - field sampler widget (without callbacks)
+    - add colorbar selection into PlotLayers (in separate list additional list)
+    - restore field sampler widget (without callbacks just samples trait)
+    - fix datapicker for texture w/out attr (use '@' data field to spec grid)
 - projecting:
-    - refactor field data: `trc`(1d), `sdf`(1d), `pnt`(3d), `vec`(2d), `flw`(3d)
-    - vectorize calculations
+    - restore
+    - vectorize all calculations
+        - use new field data
     - handle extreme cases with v_a =0 and v_t = 0
     - handle almost extreme with v_a ~= 0
-    - generate many huge samples
-- bumping
-    - upgrade to new widgets
-    - upgrade to new field
-- texturing
-    - upgrade to new widgets
-    - upgrade to new field
 - demo
-    - generate sample yarn textures
-    - combine yarns into data textures
-    - render textures in Blender
-- setup Jupyter Lab
-    - pyproject.toml
-    - install language server or something
-    - and reformatter
-    - script to run or setup kernel with PYTHONPATH
+    - generate sample yarn data textures
+    - combine and render in Blender
+
+## Lab
+
+- migrate to Jupyter Lab
+    - git integration
+    - langauge server
+    - formatter
+- pyproject.toml to reproduce
+- script to run or setup kernel with PYTHONPATH
+
+## Research
+
+- explore linear approximation for almost flat segments
 
 ## Yarn
 
@@ -38,13 +40,10 @@ Base math for yarn generation
 - [+] Normal mapping
     - [+] yarn course
     - [+] yarn thickness
-- [+] Cylindrical UV unwrapping
-    - [+] try cyl angular coords $\rho = r, \phi, z = t$
-        - $V=z, U = \phi$
-    - [+] try to map with rel disquance
-        - $V=z, U = d^2/r^2$
+- [+] UV unwrapping
+    - [ ] flat
+    - [ ] circle profile
 - [+] Generate textures themselves
-- [ ] Overlaying and combining
 
 ## Structue
 
