@@ -4,7 +4,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 
-normalize = lambda v: v / np.linalg.norm(v, keepdims=True)
+normalize = lambda v: v / np.linalg.norm(v, axis=-1, keepdims=True)
 
 
 class Field(NamedTuple):
@@ -40,6 +40,10 @@ class Field(NamedTuple):
         return -self.lat[..., 2]
 
     @property
+    def sgn(self):
+        return np.sign(self.sdf)
+
+    @property
     def tng3(self):
         """normalized tangent vector"""
         return normalize(self.flw)
@@ -48,16 +52,6 @@ class Field(NamedTuple):
     def tng2(self):
         """normalized tangent planar vector"""
         return normalize(self.flw[..., :2])
-
-    @property
-    def blt3(self):
-        """normalized bilateral vector"""
-        return normalize(self.lat)
-
-    @property
-    def blt2(self):
-        """normalized bilateral planar vector"""
-        return normalize(self.lat[..., :2])
 
 
 def full_field(fld, val):
