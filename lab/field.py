@@ -68,6 +68,7 @@ def load_field(filename):
         data = np.load(f)
         return Field(trc=data["trc"], sdf=data["sdf"], lat=data["lat"], flw=data["flw"])
 
+
 def mask_thickness(fld: Field, r: float) -> NDArray[np.bool]:
     """Select only points in proximity of axis"""
     return (np.abs(fld.sdf) < r)[..., -1]
