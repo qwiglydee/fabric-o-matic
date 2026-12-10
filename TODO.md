@@ -3,15 +3,12 @@
 ## Refactoring
 
 - widgets
-    - add colorbar selection into PlotLayers (in separate list additional list)
+    - colorbar selector (inc invisible objs for fake colorscales)
     - restore field sampler widget (without callbacks just samples trait)
-    - fix datapicker for texture w/out attr (use '@' data field to spec grid)
+    - fix datapicker for texture w/out attr (use '@' in custom data for lattice)
 - projecting:
-    - restore
-    - vectorize all calculations
-        - use new field data
-    - handle extreme cases with v_a =0 and v_t = 0
-    - handle almost extreme with v_a ~= 0
+    - handle extreme cases
+    - handle reduced subcases with optimized calc
 - demo
     - generate sample yarn data textures
     - combine and render in Blender
@@ -28,6 +25,7 @@
 ## Research
 
 - explore linear approximation for almost flat segments
+- explore effect of tolerance when comparing coefficients with zeros
 
 ## Yarn
 
