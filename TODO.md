@@ -6,9 +6,7 @@
     - colorbar selector (inc invisible objs for fake colorscales)
     - restore field sampler widget (without callbacks just samples trait)
     - fix datapicker for texture w/out attr (use '@' in custom data for lattice)
-- projecting:
-    - handle extreme cases
-    - handle reduced subcases with optimized calc
+    - add datapicker for voxels
 - demo
     - generate sample yarn data textures
     - combine and render in Blender
