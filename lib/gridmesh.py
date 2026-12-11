@@ -11,8 +11,8 @@ def gridmesh(coords: NDArray):
     h, w, d = coords.shape
 
     # 1. Vertices: (h*w, 3), z = 0 for a flat mesh
-    vertices = np.zeros((h * w, 3), dtype=np.float32)
-    vertices[:, :2] = coords.reshape(-1, 2)
+    vertices = np.zeros((h, w, 3), dtype=np.float32)
+    vertices[..., :2] = coords
 
     # 2. Triangle indices: split each grid cell into two triangles
     idx = np.arange(h * w, dtype=np.uint32).reshape(h, w)

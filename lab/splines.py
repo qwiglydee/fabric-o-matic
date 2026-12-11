@@ -40,20 +40,22 @@ def beziel_dt(M: NDArray):
 
 def beziel2(tspace: float | NDArray, matrices: NDArray):
     """Beziel sampler with outer broadcasting.   
-    The tspace applied to all matrices in array
+    The tspace applied to all matrices in array.
+    Assuming local t in [-.5, +.5]
     
     (t×) m×3×dim) -> (m×t×dim) 
     """
-    return powers2(tspace - 0.5) @ matrices
+    return powers2(tspace) @ matrices
 
 
 def beziel2batch(matrices: NDArray, tarray: NDArray):
     """Beziel sampler with batch boadcasting.
     The values from tarray applied to matrices pair-wise.
+    Assuming local t in [-.5, +.5]
     
     (whatever×3×dim) (whatever×1) -> (whatever×dim)
     """
-    ttt = powers2(tarray - 0.5)
+    ttt = powers2(tarray)
     return (ttt[...,None,:] @ matrices).squeeze(-2)
     
     
