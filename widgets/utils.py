@@ -1,4 +1,5 @@
 import numpy as np
+from numpy.typing import NDArray
 
 
 def wrap_tspace(tspace, m: int):
@@ -36,7 +37,9 @@ def denanify(arr):
     return res
 
 
-def encode_color(rgb):
-    b = (np.where(rgb, np.isnan(rgb), 0) * 255).astype(np.uint32)
-    return (b[...,0]<<16 | b[...,1] <<8 | b[...,2]).astype(np.uint32)
+def encode_colors(rgb):
+    return (np.where(np.isfinite(rgb), rgb, 0) * 255).astype(np.uint32)
+
     
+def pack_colors(rgb: NDArray[np.uint32]):
+    return (rgb[:,0]<<16) | (rgb[:,1]<<8) | (rgb[:,2])
