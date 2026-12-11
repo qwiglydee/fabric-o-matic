@@ -1,18 +1,58 @@
 # TODO
 
-## Refactoring
+## Research
 
-- widgets
+- explore linear approximation for almost flat segments
+- explore effect of tolerance when comparing coefficients with zeros
+- simulate fabric with cosserat simulation (PyElastic), fit B2Splines to it
+
+## Development
+
+### Yarn
+
+Core math for yarn generation
+
+- [x] Generic b-spline stuff
+- [x] Field mapping
+    - [x] Bezier segment
+    - [x] Bspline continuous
+- [x] Normal mapping
+    - [x] yarn course
+    - [x] yarn thickness
+- [x] UV unwrapping
+    - [x] flat
+    - [x] circle profile
+- [x] Generate textures themselves
+    - [x] striding/twisting
+
+### Fabric
+
+Generation of 3D splines from patterns.
+
+- minimal plausible control points
+- manual adjustment of geometry, UX later
+
+Weaving:
+
+- [ ] plain checkerboard
+- [ ] twill formula
+- [ ] jaquard bitmap
+- [ ] gagnagrunnur textilmidstod
+
+Knitting:
+
+- [ ] plain stockinette/reverse
+- [ ] welting
+- [ ] ribbing
+- [ ] basket
+
+## Lab
+
+- widgets:
     - colorbar selector (inc invisible objs for fake colorscales)
     - restore field sampler widget (without callbacks just samples trait)
     - fix datapicker for texture w/out attr (use '@' in custom data for lattice)
     - add datapicker for voxels
-- demo
-    - generate sample yarn data textures
-    - combine and render in Blender
-
-## Lab
-
 - migrate to Jupyter Lab
     - git integration
     - langauge server
@@ -20,50 +60,9 @@
 - pyproject.toml to reproduce
 - script to run or setup kernel with PYTHONPATH
 
-## Research
+## PR
 
-- explore linear approximation for almost flat segments
-- explore effect of tolerance when comparing coefficients with zeros
-
-## Yarn
-
-Base math for yarn generation
-
-- [+] Generic b-spline stuff
-- [+] Field mapping
-    - [+] Bezier segment
-    - [+] Bspline continuous
-- [+] Normal mapping
-    - [+] yarn course
-    - [+] yarn thickness
-- [+] UV unwrapping
-    - [ ] flat
-    - [ ] circle profile
-- [+] Generate textures themselves
-
-## Structue
-
-Generation of 3D splines from patterns.
-
-- minimal plausible control points
-- manual adjustment of geometry, no bother for UX
-
-Weaving:
-
-- [ ] plain checkerboard
-- [ ] twill formula
-- [ ] jaquard image
-
-Knitting:
-
-- [ ] plain stockinette/reverse
-- [ ] welting (garter)
-- [ ] ribbing
-- [ ] basket
-
-## Elastic
-
-Build elastic model with cosserat simulation (PyElastic) and fit splines approximation to it.
-
-- Model yarn knots with for all possible knots/cells with natural textile parameters of thickness, stiffness
-- Fit approximation to B(2)-splines with some principled parameters
+- write project concept in README
+- make a cover
+- render a demo in blender
+- post to reddit
