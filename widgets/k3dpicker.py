@@ -42,10 +42,10 @@ class DataPicker(wg.Box):
         self.data = None
     
     def _init_rulers(self):
-        self.yaim = k3d.line([], width=0.005, color=0, opacity=0.5, visible=False, name="#pickx")
-        self.xaim = k3d.line([], width=0.005, color=0, opacity=0.5, visible=False, name="#picky")
-        self.zaim = k3d.line([], width=0.005, color=0, opacity=0.5, visible=False, name="#pickz")
-        self.spot = k3d.points([], point_size=0.025, color=0, opacity=0.25, visible=False, name="#pickspot")
+        self.yaim = k3d.line([], width=0.005, color=0, opacity=0.5, visible=False, name="#pickx", color_map=[])
+        self.xaim = k3d.line([], width=0.005, color=0, opacity=0.5, visible=False, name="#picky", color_map=[])
+        self.zaim = k3d.line([], width=0.005, color=0, opacity=0.5, visible=False, name="#pickz", color_map=[])
+        self.spot = k3d.points([], point_size=0.025, color=0, opacity=0.25, visible=False, name="#pickspot", color_map=[])
         self.plot.add(self.xaim, self.yaim, self.zaim, self.spot)
 
     @observe('clicked')
