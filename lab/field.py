@@ -34,24 +34,9 @@ class Field(NamedTuple):
     def shape(self):
         return self.trc.shape[:-1]
 
-    @property
-    def elv(self):
-        """elevation of curve over the tangent plane"""
-        return -self.lat[..., 2]
-
-    @property
-    def sgn(self):
-        return np.sign(self.sdf)
-
-    @property
-    def tng3(self):
-        """normalized tangent vector"""
-        return normalize(self.flw)
-
-    @property
-    def tng2(self):
-        """normalized tangent planar vector"""
-        return normalize(self.flw[..., :2])
+    def isfinite(self):
+        """HxW mask"""
+        return np.isfinite(self.trc)[...,-1]
 
 
 def full_field(fld, val):
@@ -60,7 +45,7 @@ def full_field(fld, val):
 
 def save_field(filename, fld):
     with open(filename, "bw") as f:
-        np.savez(f, trc=fld.trc, sdf=fld.sdf, lat=fld.lat, flw=fld.flw)
+        np.savez(f, trc=fld.trc.astype(np.float32), sdf=fld.sdf.astype(np.float32), lat=fld.lat.astype(np.float32), flw=fld.flw.astype(np.float32))
 
 
 def load_field(filename):

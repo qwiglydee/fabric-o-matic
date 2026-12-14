@@ -4,6 +4,7 @@ import numpy as np
 from numpy.typing import NDArray
 from numpy.random import rand as ndrand
 
+Vec = NDArray
 vec = lambda *args: np.array(args)
 normalize = lambda v: v / np.linalg.norm(v, axis=-1, keepdims=True)
 
@@ -21,6 +22,11 @@ def random_radial(subdiv: int = 2, ang: float = None):
     dy = math.sin(ang)
     n = subdiv + 1
     return np.column_stack((np.linspace(-dx, dx, n), np.linspace(-dy, dy, n), np.zeros(n)))
+
+
+def subdivide_points(edge1: Vec, edge2: Vec, subdiv: int=2):
+    n = subdiv + 1
+    return np.column_stack((np.linspace(edge1[0], edge2[0], n), np.linspace(edge1[1], edge2[1], n), np.zeros(n)))    
 
 
 def wobble_points(points: NDArray, wobblat: float, wobblup: float, wobdiff: float):
