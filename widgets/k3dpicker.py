@@ -6,6 +6,50 @@ import k3d
 
 from .k3dplot import MyPlot
 
+dot2 = lambda v: (v * v).sum(axis=-1)
+
+
+def pick_object(plot: MyPlot, event: dict):
+    return plot.get(event["K3DIdentifier"])
+
+
+
+def guess_datashape(obj: k3d.objects.Drawable):
+    if obj.custom_data and '@' in obj.custom_data:
+        return np.shape(obj.custom_data['@'])[:-1]
+    if isinstance(obj, k3d.objects.Points):
+        return obj.positions.shape[:-1]
+    if isinstance(obj, k3d.objects.Texture):
+        if len(obj.attribute):
+            return obj.attribute.shape
+    if isinstance(obj, k3d.objects.Surface):
+        return obj.heights.shape
+    if isinstance(obj, k3d.objects.Mesh):
+        return obj.vertices.shape[:-1]        
+
+
+def guess_datapick(obj: k3d.objects.Drawable, datashape: tuple, event):
+    
+    if isinstance(obj, k3d.objects.Points):
+        return np.unravel_index(event['index'], datashape)
+    
+    if isinstance(obj, k3d.objects.Texture):
+        yres, xres = datashape
+        u = event["uv"]["x"]
+        v = event["uv"]["y"]
+        return (int(v * yres), int(u * xres))
+        
+    if isinstance(obj, k3d.objects.Surface):
+        yres, xres = datashape
+        xmin, xmax, ymin, ymax, zmin, zmax = obj.get_bounding_box()
+        x, y, _ = event["position"]
+        u = (x - xmin) / (xmax - xmin)
+        v = (y - ymin) / (ymax - ymin)
+        return (int(v * yres), int(u * xres))
+
+    if isinstance(obj, k3d.objects.Mesh):
+        return (np.argmin(dot2(obj.vertices - event['position'])),)
+
 def pprintval(val):
     if isinstance(val, np.ndarray):
         return np.array_str(val, precision=3, suppress_small=True, max_line_width=None)
@@ -100,51 +144,17 @@ class DataPicker(wg.Box):
     def click_handler(self, event):
         pos = event["position"]
         oid = event["K3DIdentifier"]
-        obj = self.plot.get(oid)
+        obj = pick_object(self.plot, event)
+        datashape = guess_datashape(obj)
+        dataindex = guess_datapick(obj, datashape, event)
 
-        if isinstance(obj, k3d.objects.Points):
-            idx = self._snap_point(obj, event)
-        elif isinstance(obj, k3d.objects.Texture):
-            idx = self._snap_texture(obj, event)
-        elif isinstance(obj, k3d.objects.Surface):
-            idx = self._snap_surface(obj, event)
-        else:
-            idx = ()
-        
         self.clicked = pos
         self.picked = obj
-        self.index = idx
-        self._grab_data()
-    
-    def _snap_point(self, points: k3d.objects.Points, event: dict):
-        grid = points.positions
-        gshape = 1 if len(grid.shape) == 1 else grid.shape[:-1]
-        idx = event["index"]
-        return idx if gshape == 1 else np.unravel_index(idx, gshape)
+        self.index = dataindex if dataindex is not None else () 
 
-    def _snap_texture(self, texture: k3d.objects.Texture, event: dict):
-        yres, xres = texture.attribute.shape[:2]
-        u = event["uv"]["x"]
-        v = event["uv"]["y"]
-        return (int(v * yres), int(u * xres))
-
-    def _snap_surface(self, surface: k3d.objects.Surface, event: dict):
-        yres, xres = surface.attribute.shape[:2]
-        xmin, xmax, ymin, ymax, zmin, zmax = surface.get_bounding_box()
-        xrng = xmax - xmin
-        yrng = ymax - ymin
-        x, y, _ = event["position"]
-        u = (x - xmin) / xrng
-        v = (y - ymin) / yrng
-        return (int(v * yres), int(u * xres))
-
-    def _grab_data(self):
-        custom_data = getattr(self.picked, 'custom_data')
-        if not self.index or not custom_data:
+        custom_data = getattr(self.picked, 'custom_data', None)
+        if dataindex and custom_data:
+            idx = dataindex[0] if len(dataindex) == 1 else dataindex
+            self.data = {k: vals[idx] for k, vals in custom_data.items()}
+        else:
             self.data = {}
-            return
-        idx = self.index
-        
-        self.data = {k: vals[idx] for k, vals in custom_data.items()}
-
-        
