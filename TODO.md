@@ -25,6 +25,7 @@ Core math for yarn generation
     - [x] circle profile
 - [x] Generate textures themselves
     - [x] striding/twisting
+- [ ] Overlay on elevation
 
 ### Fabric
 
@@ -49,8 +50,6 @@ Knitting:
 
 ## Lab
 
-- bumping:
-    - fix image generation orientation to match opengl
 - widgets:
     - restore field sampler widget (without callbacks just samples trait)
 - migrate to Jupyter Lab
@@ -59,10 +58,15 @@ Knitting:
     - formatter
 - pyproject.toml to reproduce env
     - script to run or setup kernel with PYTHONPATH
+    - maybe a .desktop file
 
 ## PR
 
 - write project concept in README
-- render a demo in blender
-- make a cover
-- post to r/GraphicsProgramming
+- proof of concept in Blender
+    - create curves manually
+    - use built-in numpy
+    - utilize all the code from Lab
+    - implement rendering step in shaders
+- make a cover from Blender renders
+- post to r/Blender and r/GraphicsProgramming
