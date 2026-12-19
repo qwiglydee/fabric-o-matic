@@ -58,8 +58,8 @@ def beziel2batch(matrices: NDArray, tarray: NDArray):
     ttt = powers2(tarray)
     return (ttt[...,None,:] @ matrices).squeeze(-2)
     
-    
-def beziefy_spline(controls: NDArray) -> tuple[NDArray, NDArray, NDArray]:
+
+def beziefy_spline(controls: tuple | list) -> tuple[NDArray, NDArray, NDArray]:
     """Split array of points into arays of bezier segment controls 
     Return: arrays of c1, c2, c3 for all segments
 
@@ -68,7 +68,7 @@ def beziefy_spline(controls: NDArray) -> tuple[NDArray, NDArray, NDArray]:
 
     (n×dim) -> (m×dim),(m×dim),(m×dim)
     """
-    n = controls.shape[0]
+    n = len(controls)
     p1 = controls[0 : n - 2]
     p2 = controls[1 : n - 1]
     p3 = controls[2 : n - 0]
