@@ -53,7 +53,7 @@ def beziel2batch(matrices: NDArray, tarray: NDArray):
     The values from tarray applied to matrices pair-wise.
     Assuming local t in [-.5, +.5]
     
-    (whatever×3×dim) (whatever×1) -> (whatever×dim)
+    (whatever×3×dim) (whatever×) -> (whatever×dim)
     """
     ttt = powers2(tarray)
     return (ttt[...,None,:] @ matrices).squeeze(-2)
