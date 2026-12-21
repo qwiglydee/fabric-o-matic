@@ -3,7 +3,7 @@
 ## Research
 
 - explore linear approximation for almost flat segments
-- explore effect of tolerance when comparing coefficients with zeros
+- tolerance when comparing coefficients with zeros
 - simulate fabric with cosserat simulation (PyElastic), fit B2Splines to it
 - investigate ways of non-linear stretching/shearing
 
@@ -23,22 +23,27 @@ Core math for yarn generation
 - [x] UV unwrapping
     - [x] flat
     - [x] circle profile
+- [x] UV Twisting
+    - [x] shearing
+    - [x] tilting
 - [x] Generate textures themselves
     - [x] striding/twisting
-- [ ] Overlay on elevation
+- [x] Overlay on elevation
 
 ### Fabric
 
 Generation of 3D splines from patterns.
 
 - minimal plausible control points
-- manual adjustment of geometry, UX later
+    - avoiding edge artifacts
+- manual adjustment of geometry
+- UX controls for the geometry
 
 Weaving:
 
 - [ ] plain checkerboard
 - [ ] twill formula
-- [ ] jaquard bitmap
+- [ ] jacquard bitmap
 - [ ] gagnagrunnur textilmidstod
 
 Knitting:
@@ -63,10 +68,9 @@ Knitting:
 ## PR
 
 - write project concept in README
-- proof of concept in Blender
-    - create curves manually
-    - use built-in numpy
-    - utilize all the code from Lab
-    - implement rendering step in shaders
 - make a cover from Blender renders
+    - weaving sample x2
+    - knitting sample x2
+    - sequence of increasing detail: flat, stripes, pipes, microtext, nanotext   
 - post to r/Blender and r/GraphicsProgramming
+- статья на хабр
