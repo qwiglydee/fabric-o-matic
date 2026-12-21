@@ -43,17 +43,6 @@ def full_field(fld, val):
     return np.full(fld.shape + np.shape(val), val)
 
 
-def save_field(filename, fld):
-    with open(filename, "bw") as f:
-        np.savez(f, trc=fld.trc.astype(np.float32), sdf=fld.sdf.astype(np.float32), lat=fld.lat.astype(np.float32), flw=fld.flw.astype(np.float32))
-
-
-def load_field(filename):
-    with open(filename, "br") as f:
-        data = np.load(f)
-        return Field(trc=data["trc"], sdf=data["sdf"], lat=data["lat"], flw=data["flw"])
-
-
 def mask_thickness(fld: Field, r: float) -> NDArray[np.bool]:
     """Select only points in proximity of axis"""
     return (np.abs(fld.sdf) < r)[..., -1]
