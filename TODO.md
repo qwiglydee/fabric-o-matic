@@ -2,10 +2,18 @@
 
 ## Research
 
+### Modeling
+
+Construct trivial model with minimal points and geometric parameters.
+
+Simulate fabric with cosserat simulation (PyElastic). Fit B2Splines to it with physical/principled paramaters.
+
+Investigate ways of non-linear stretching/shearing.
+
+### Projecting
+
 - explore linear approximation for almost flat segments
-- tolerance when comparing coefficients with zeros
-- simulate fabric with cosserat simulation (PyElastic), fit B2Splines to it
-- investigate ways of non-linear stretching/shearing
+- effect of tolerance when comparing coefficients with zeros
 
 ## Development
 
@@ -29,15 +37,14 @@ Core math for yarn generation
 - [x] Generate textures themselves
     - [x] striding/twisting
 - [x] Overlay on elevation
+- [ ] Ambient occlusion
+    - [x] for parallel strands
+    - [ ] for weaving knots
+    - [ ] for knitting knots
 
 ### Fabric
 
-Generation of 3D splines from patterns.
-
-- minimal plausible control points
-    - avoiding edge artifacts
-- manual adjustment of geometry
-- UX controls for the geometry
+Trivial geometric model.
 
 Weaving:
 
@@ -57,20 +64,10 @@ Knitting:
 
 - widgets:
     - restore field sampler widget (without callbacks just samples trait)
-- migrate to Jupyter Lab
+- fully migrate to Jupyter Lab
     - git integration
     - langauge server
     - formatter
 - pyproject.toml to reproduce env
     - script to run or setup kernel with PYTHONPATH
     - maybe a .desktop file
-
-## PR
-
-- write project concept in README
-- make a cover from Blender renders
-    - weaving sample x2
-    - knitting sample x2
-    - sequence of increasing detail: flat, stripes, pipes, microtext, nanotext   
-- post to r/Blender and r/GraphicsProgramming
-- статья на хабр
