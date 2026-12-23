@@ -11,7 +11,7 @@ def save_spline(filename, segments):
 
 
 def load_spline(filename):
-    return np.loa(DATADIR / f"{filename}.spl.npy")
+    return np.load(DATADIR / f"{filename}.spl.npy")
     
 
 def save_proj(filename, prjmap, dsqmap, elvmap):
@@ -30,7 +30,7 @@ def load_proj(filename):
 
 def save_field(filename, field: Field):
     np.savez(
-        DATADIR / f"{basename}.fld",
+        DATADIR / f"{filename}.fld",
         trc=field.trc,
         sdf=field.sdf,
         lat=field.lat,
