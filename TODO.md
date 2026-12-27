@@ -17,6 +17,12 @@ Investigate ways of non-linear stretching/shearing.
 
 ## Development
 
+### Math
+
+- optimize solving equations to all cases with real roots
+    - don't bother with non-real
+    - drop middle root earlier  
+
 ### Yarn
 
 Core math for yarn generation
