@@ -4,3 +4,4 @@
 !.editorconfig
 __pycache__/
 /var/
+*.blend[1-9]

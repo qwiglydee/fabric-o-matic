@@ -2,6 +2,9 @@
 
 Computational model of yarn in fabric for procedural texture generation.
 
+![[cover.png]](cover.png)
+
+
 ## The General Concept
 
 Geometry of yarn in fabric is quite predictable and determined mainly by weaving/knitting pattern. Such geometry can be computed locally, without considering whole fabric space. Visual characteristics of yarn can be constructed from pure math, without building any axpensive geometry. Potentially, it could be performed on the fly in real time or nearly real time.
@@ -39,7 +42,7 @@ All implementation is highly experimental.
 - Projecting splines onto surface
     - ✔️ implemented in Lab
     - ➕ embedded the same code in Blender with texture baking
-- Overlaying multiple yarns into
+- Overlaying multiple yarns
     - ➕ draft implementation with hard mask in Lab
     - ➕ draft implementation in Blender shader nodes
 - Reconstructing projective field
@@ -47,4 +50,4 @@ All implementation is highly experimental.
     - ➕ embedded the same code in Blender with texture baking
 - Rendering surface texture
     - ✔️ implemented math in Lab
-    - ✔️ implemented in Blender shader nodes
+    - ✔️ implemented shader nodes in Blender 
