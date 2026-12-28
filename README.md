@@ -56,7 +56,9 @@ All implementation is highly experimental.
 
 The examples are rendered in Blender.
 All the splines were created and aligned manually. 
-Computation uses prototype code embedded into Blener and involves baking data textures, lots of them.
+Computation uses prototype code from Lab, embedded into Blener and involves baking data textures, lots of them.
 
-![[weaving.png]](img/test_weaving.png)
-![[knitting.png]](img/test_knitting.png)
+![[example1]](img/example1.jpg)
+
+![[example2]](img/example2.jpg)
+![[example3]](img/example3.jpg)
