@@ -2,13 +2,16 @@
 
 Computational model of yarn in fabric for procedural texture generation.
 
+![[cover.png]](img/cover.png)
+
+
 ## The General Concept
 
 Geometry of yarn in fabric is quite predictable and determined mainly by weaving/knitting pattern. Such geometry can be computed locally, without considering whole fabric space. Visual characteristics of yarn can be constructed from pure math, without building any axpensive geometry. Potentially, it could be performed on the fly in real time or nearly real time.
 
 The main idea is to model yarn as (infinite) B-splines with semicircular profile. The yarn supposed to bend in tangential plane of surface and slightly pitch above/below it without rolling/twisting.  
 
-The model can be used to generate textures for woven fabric of various schemes, flat knitted fabric, chainmail, basketweaving, fishnet materials. And also for some structures of separate threads such as lacing or cross-stitching. But not for extreme cases like crocheting, amigurumi, macrame. 
+Such model could be used to generate textures for woven fabric of various schemes, flat knitted fabric, chainmail, basketweaving, fishnet materials. And also some structures of separate threads such as lacing or cross-stitching. But not for extreme cases like crocheting, amigurumi, macrame. 
 It supports different level of detail, from simple bending stripes to bumped pipes with micro-textured fibers.
 
 ## Status
@@ -39,7 +42,7 @@ All implementation is highly experimental.
 - Projecting splines onto surface
     - ✔️ implemented in Lab
     - ➕ embedded the same code in Blender with texture baking
-- Overlaying multiple yarns into
+- Overlaying multiple yarns
     - ➕ draft implementation with hard mask in Lab
     - ➕ draft implementation in Blender shader nodes
 - Reconstructing projective field
@@ -47,4 +50,13 @@ All implementation is highly experimental.
     - ➕ embedded the same code in Blender with texture baking
 - Rendering surface texture
     - ✔️ implemented math in Lab
-    - ✔️ implemented in Blender shader nodes
+    - ✔️ implemented shader nodes in Blender 
+
+## Examples
+
+The examples are rendered in Blender.
+All the splines were created and aligned manually. 
+Computation uses prototype code embedded into Blener and involves baking data textures, lots of them.
+
+![[weaving.png]](img/test_weaving.png)
+![[knitting.png]](img/test_knitting.png)

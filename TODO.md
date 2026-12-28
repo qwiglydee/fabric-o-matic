@@ -10,18 +10,12 @@ Simulate fabric with cosserat simulation (PyElastic). Fit B2Splines to it with p
 
 Investigate ways of non-linear stretching/shearing.
 
-### Projecting
-
-- explore linear approximation for almost flat segments
-- effect of tolerance when comparing coefficients with zeros
-
 ## Development
 
 ### Math
 
-- optimize solving equations to all cases with real roots
-    - don't bother with non-real
-    - drop middle root earlier  
+- optimize projection to "almost straight" curves with linear approximation and newton steps
+- something similar with "vertical folds" 
 
 ### Yarn
 
